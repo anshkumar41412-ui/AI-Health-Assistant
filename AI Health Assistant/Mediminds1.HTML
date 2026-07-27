@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediMinds | Smart Health Assistant</title>
+  <link rel="stylesheet" href="Mediminds1.css" />
+</head>
+
+<body>
+
+<!-- ===== Header ===== -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">MM</div>
+    <div>
+      <h1>MediMinds</h1>
+      <p>AI Health Assistant</p>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#symptom">Symptom Checker</a>
+    <a href="#emotion">Emotional Care</a>
+    <a href="#contact">Contact</a>
+    <button class="btn-border">Login</button>
+  </nav>
+
+  <!-- Dark Mode Toggle -->
+  <label class="theme-switch">
+    <input type="checkbox" id="darkToggle">
+    <span class="slider"></span>
+  </label>
+</header>
+
+<!-- ===== Hero Section ===== -->
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h2>Your Digital Doctor & Emotional Companion</h2>
+    <p>AI-powered chatbot to support your physical and mental health.</p>
+
+    <div class="hero-buttons">
+      <a href="#symptom" class="btn-primary">Check Symptoms</a>
+      <a href="#emotion" class="btn-border">Emotional Care</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Features ===== -->
+<section id="features" class="features">
+  <h3>Core Features</h3>
+  <div class="feature-grid">
+    <div class="feature-card">🩺 AI Health Assistant</div>
+    <div class="feature-card">📅 Doctor Appointments</div>
+    <div class="feature-card">💊 Medicine Reminders</div>
+    <div class="feature-card">📞 Emergency Help</div>
+    <div class="feature-card">🧠 Mental Health Support</div>
+  </div>
+</section>
+
+<!-- ===== Symptom Checker ===== -->
+<section id="symptom" class="symptom-section">
+  <h3>🩹 Symptom Checker</h3>
+  <p>Enter symptoms to get preliminary guidance</p>
+
+  <textarea id="symptomInput" placeholder="e.g. fever, headache, cough"></textarea>
+  <br><br>
+  <button id="analyzeBtn" class="btn-primary">Analyze</button>
+
+  <div id="symptomResult" class="result-box"></div>
+
+  <p class="note">⚠ This is not a medical diagnosis.</p>
+</section>
+
+<!-- ===== Emotional Care ===== -->
+<section id="emotion" class="emotion-section">
+  <h3>💖 Emotional Care</h3>
+  <p>Your mental health matters too.</p>
+
+  <div class="emotion-grid">
+    <div class="emotion-card">😊 Mood Booster</div>
+    <div class="emotion-card">🧘 Stress Relief Tips</div>
+    <div class="emotion-card">❤️ Empathy Chat</div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer id="contact" class="footer">
+  <p>© 2026 MediMinds | All Rights Reserved</p>
+</footer>
+
+<!-- ===== JavaScript (CLEAN & ERROR FREE) ===== -->
+<script>
+/* ===== Dark Mode ===== */
+const toggle = document.getElementById("darkToggle");
+const THEME_KEY = "mediminds-theme";
+
+if (localStorage.getItem(THEME_KEY) === "dark") {
+  document.body.classList.add("dark");
+  toggle.checked = true;
+}
+
+toggle.addEventListener("change", () => {
+  document.body.classList.toggle("dark");
+  localStorage.setItem(
+    THEME_KEY,
+    document.body.classList.contains("dark") ? "dark" : "light"
+  );
+});
+
+/* ===== Symptom Checker Logic (Demo) ===== */
+const analyzeBtn = document.getElementById("analyzeBtn");
+const symptomInput = document.getElementById("symptomInput");
+const resultBox = document.getElementById("symptomResult");
+
+analyzeBtn.addEventListener("click", () => {
+  const text = symptomInput.value.toLowerCase();
+
+  if (text === "") {
+    resultBox.innerHTML = "❌ Please enter symptoms first.";
+    return;
+  }
+
+  if (text.includes("fever") || text.includes("cold")) {
+    resultBox.innerHTML =
+      "🤒 Possible viral infection. Drink fluids and take rest.";
+  } else if (text.includes("headache")) {
+    resultBox.innerHTML =
+      "🤕 Could be stress or dehydration. Relax and hydrate.";
+  } else {
+    resultBox.innerHTML =
+      "ℹ Symptoms noted. Please consult a doctor if condition worsens.";
+  }
+});
+</script>
+
+</body>
+</html>
+
+
